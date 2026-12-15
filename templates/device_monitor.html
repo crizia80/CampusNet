@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet | Device Monitoring</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .status {
+            font-weight: bold;
+            color: {% if status == "Online" %}green{% else %}red{% endif %};
+        }
+
+        a {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Device Monitoring</h1>
+        <p>CampusNet Real Device Test</p>
+
+        <hr>
+
+        <p><strong>Device:</strong> Test iPhone</p>
+        <p><strong>IP Address:</strong> {{ ip }}</p>
+        <p><strong>Status:</strong>
+            <span class="status">{{ status }}</span>
+        </p>
+
+        <a href="/">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet | Network Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="wifi"></i>
+            </div>
+            <div>
+                <h2>CampusNet</h2>
+                <span>NETWORK MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav>
+            <a href="/" class="active">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="/users">
+                <i data-lucide="users"></i>
+                User Management
+            </a>
+
+            <a href="/access-points">
+                <i data-lucide="router"></i>
+                Access Points
+            </a>
+
+            <a href="/bandwidth">
+                <i data-lucide="activity"></i>
+                Bandwidth Monitoring
+            </a>
+
+            <a href="/#network">
+                <i data-lucide="network"></i>
+                Network Monitoring
+            </a>
+
+            <a href="/devices">
+                <i data-lucide="monitor"></i>
+                Device Management
+            </a>
+
+            <a href="/#reports">
+                <i data-lucide="file-chart-column"></i>
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <span>IT Department</span>
+            </div>
+            <i data-lucide="settings"></i>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Pages / Dashboard</span>
+                <h1>Network Dashboard</h1>
+                <p>Monitor the connected devices, Windows hotspot, and Wi-Fi traffic.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="notification">
+                    <i data-lucide="bell"></i>
+                    <span></span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>IT Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NETWORK STATUS -->
+        <section class="network-banner">
+            <div class="network-icon">
+                <i data-lucide="wifi"></i>
+            </div>
+
+            <div>
+                {% if data.network_status == "Online" %}
+                    <strong>Monitored hotspot is active</strong>
+                    <p>Windows Mobile Hotspot is currently available.</p>
+                {% else %}
+                    <strong>Monitored hotspot is unavailable</strong>
+                    <p>Check whether Windows Mobile Hotspot is turned on.</p>
+                {% endif %}
+            </div>
+
+            <span class="live-status">
+                <span class="status-dot"></span>
+                {{ data.network_status|upper }}
+            </span>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Network Overview</h2>
+                    <p>Current monitoring results from this computer.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Connected Devices</span>
+                        <div class="stat-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+                    <h3>{{ data.connected_users }}</h3>
+                    <small>Registered devices currently online</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Access Points</span>
+                        <div class="stat-icon purple">
+                            <i data-lucide="router"></i>
+                        </div>
+                    </div>
+                    <h3>{{ data.access_points }}</h3>
+                    <small>Windows Mobile Hotspot monitored</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Download Traffic</span>
+                        <div class="stat-icon orange">
+                            <i data-lucide="gauge"></i>
+                        </div>
+                    </div>
+                    <h3>
+                        {% if data.bandwidth_usage == "Unavailable" %}
+                            Unavailable
+                        {% else %}
+                            {{ data.bandwidth_usage }} Mbps
+                        {% endif %}
+                    </h3>
+                    <small>Measured on the Wi-Fi adapter</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Network Status</span>
+                        <div class="stat-icon green">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                    </div>
+                    <h3 class="online-text">{{ data.network_status }}</h3>
+                    <small>Windows Mobile Hotspot status</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ACCESS POINT MANAGEMENT -->
+        <section class="section" id="access-points">
+            <div class="section-heading">
+                <div>
+                    <h2>Access Point Management</h2>
+                    <p>Current Windows Mobile Hotspot monitoring information.</p>
+                </div>
+
+                <a href="/access-points" class="outline-button">
+                    <i data-lucide="external-link"></i>
+                    View All
+                </a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Access Point</th>
+                            <th>Registered Devices Online</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ap in access_points %}
+                        <tr>
+                            <td>
+                                <div class="ap-name">
+                                    <div class="ap-icon">
+                                        <i data-lucide="wifi"></i>
+                                    </div>
+                                    <strong>{{ ap.name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>{{ ap.users }} Devices</td>
+
+                            <td>
+                                <span class="table-status">
+                                    <span class="status-dot"></span>
+                                    {{ ap.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3">No access point information is available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BANDWIDTH OVERVIEW -->
+        <section class="section" id="bandwidth">
+            <div class="section-heading">
+                <div>
+                    <h2>Bandwidth Overview</h2>
+                    <p>Current traffic measured on the computer's Wi-Fi adapter.</p>
+                </div>
+
+                <a href="/bandwidth" class="outline-button">
+                    <i data-lucide="activity"></i>
+                    View Details
+                </a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Current Download Traffic</span>
+                    <div class="stat-icon orange">
+                        <i data-lucide="gauge"></i>
+                    </div>
+                </div>
+
+                <h3>
+                    {% if data.bandwidth_usage == "Unavailable" %}
+                        Unavailable
+                    {% else %}
+                        {{ data.bandwidth_usage }} Mbps
+                    {% endif %}
+                </h3>
+
+                <small>Live traffic measurement from Windows network statistics</small>
+            </div>
+        </section>
+
+        <!-- NETWORK MONITORING -->
+        <section class="section" id="network">
+            <div class="section-heading">
+                <div>
+                    <h2>Network Monitoring</h2>
+                    <p>Monitoring status and registered device availability.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Hotspot Connection</span>
+                        <div class="stat-icon green">
+                            <i data-lucide="wifi"></i>
+                        </div>
+                    </div>
+                    <h3 class="online-text">{{ data.network_status }}</h3>
+                    <small>Windows Mobile Hotspot status</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Registered Devices Online</span>
+                        <div class="stat-icon blue">
+                            <i data-lucide="monitor"></i>
+                        </div>
+                    </div>
+                    <h3>{{ data.connected_users }}</h3>
+                    <small>Devices that responded to the connection check</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="section" id="reports">
+            <div class="section-heading">
+                <div>
+                    <h2>Network Reports</h2>
+                    <p>Current monitoring information and results.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report Information</th>
+                            <th>Current Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Registered Devices Online</td>
+                            <td>{{ data.connected_users }}</td>
+                            <td>Device connection check</td>
+                        </tr>
+
+                        <tr>
+                            <td>Active Access Points</td>
+                            <td>{{ data.access_points }}</td>
+                            <td>Windows hotspot check</td>
+                        </tr>
+
+                        <tr>
+                            <td>Download Traffic</td>
+                            <td>
+                                {% if data.bandwidth_usage == "Unavailable" %}
+                                    Unavailable
+                                {% else %}
+                                    {{ data.bandwidth_usage }} Mbps
+                                {% endif %}
+                            </td>
+                            <td>Wi-Fi adapter statistics</td>
+                        </tr>
+
+                        <tr>
+                            <td>Network Status</td>
+                            <td>{{ data.network_status }}</td>
+                            <td>Hotspot monitoring</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 CampusNet | Campus Wi-Fi Management System</p>
+            <span>Developed for Campus Network Administration</span>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

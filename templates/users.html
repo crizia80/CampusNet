@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet | User Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="wifi"></i>
+            </div>
+            <div>
+                <h2>CampusNet</h2>
+                <span>NETWORK MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav>
+            <a href="/">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="/users" class="active">
+                <i data-lucide="users"></i>
+                User Management
+            </a>
+
+            <a href="/access-points">
+                <i data-lucide="router"></i>
+                Access Points
+            </a>
+
+            <a href="/bandwidth">
+                <i data-lucide="activity"></i>
+                Bandwidth Monitoring
+            </a>
+
+            <a href="/#network">
+                <i data-lucide="network"></i>
+                Network Monitoring
+            </a>
+
+            <a href="/#reports">
+                <i data-lucide="file-chart-column"></i>
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <span>IT Department</span>
+            </div>
+            <i data-lucide="settings"></i>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Pages / User Management</span>
+                <h1>User Management</h1>
+                <p>Manage and monitor connected campus users.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Students</span>
+                    <div class="stat-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+                <h3>{{ total_users }}</h3>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Online Users</span>
+                    <div class="stat-icon green">
+                        <i data-lucide="wifi"></i>
+                    </div>
+                </div>
+                <h3>{{ online_count }}</h3>
+                <small>Currently connected</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Offline Users</span>
+                    <div class="stat-icon orange">
+                        <i data-lucide="wifi-off"></i>
+                    </div>
+                </div>
+                <h3>{{ offline_count }}</h3>
+                <small>Currently disconnected</small>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student List</h2>
+                    <p>Search and monitor campus network users.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <form action="/users" method="GET" class="search-form">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Search name or student ID..."
+                            value="{{ search }}"
+                        >
+                    </div>
+
+                    <select name="status">
+                        <option value="All"
+                        {% if status_filter == "All" %}selected{% endif %}>
+                            All Status
+                        </option>
+
+                        <option value="Online"
+                        {% if status_filter == "Online" %}selected{% endif %}>
+                            Online
+                        </option>
+
+                        <option value="Offline"
+                        {% if status_filter == "Offline" %}selected{% endif %}>
+                            Offline
+                        </option>
+                    </select>
+
+                    <button type="submit" class="search-button">
+                        Search
+                    </button>
+
+                    <a href="/users" class="reset-button">Reset</a>
+
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Device Name</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td><strong>{{ student.name }}</strong></td>
+                            <td>{{ student.device }}</td>
+                            <td>{{ student.ip }}</td>
+                            <td>
+                                {% if student.status == "Online" %}
+                                <span class="table-status">
+                                    <span class="status-dot"></span>
+                                    Online
+                                </span>
+                                {% else %}
+                                <span class="offline-status">
+                                    <span class="offline-dot"></span>
+                                    Offline
+                                </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No students found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 CampusNet | Campus Wi-Fi Management System</p>
+            <span>Developed for Campus Network Administration</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

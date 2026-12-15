@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet | Bandwidth Monitoring</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i data-lucide="network"></i>
+            <span>CampusNet</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="/users" class="nav-link">
+                <i data-lucide="users"></i>
+                User Management
+            </a>
+
+            <a href="/access-points" class="nav-link">
+                <i data-lucide="router"></i>
+                Access Points
+            </a>
+
+            <a href="/bandwidth" class="nav-link active">
+                <i data-lucide="activity"></i>
+                Bandwidth Monitoring
+            </a>
+
+            <a href="/#network" class="nav-link">
+                <i data-lucide="wifi"></i>
+                Network Monitoring
+            </a>
+
+            <a href="/#reports" class="nav-link">
+                <i data-lucide="file-text"></i>
+                Reports
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Bandwidth Monitoring</h2>
+                <p>Monitor real-time Wi-Fi network traffic.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Download Speed</p>
+
+                    <h2>
+                        {% if data.download_speed == "Unavailable" %}
+                            Unavailable
+                        {% else %}
+                            {{ data.download_speed }} Mbps
+                        {% endif %}
+                    </h2>
+                </div>
+
+                <div class="stat-icon blue">
+                    <i data-lucide="download"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Upload Speed</p>
+
+                    <h2>
+                        {% if data.upload_speed == "Unavailable" %}
+                            Unavailable
+                        {% else %}
+                            {{ data.upload_speed }} Mbps
+                        {% endif %}
+                    </h2>
+                </div>
+
+                <div class="stat-icon green">
+                    <i data-lucide="upload"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Monitoring Status</p>
+                    <h2>{{ data.status }}</h2>
+                </div>
+
+                <div class="stat-icon orange">
+                    <i data-lucide="activity"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="table-container">
+
+            <div class="table-header">
+                <div>
+                    <h3>Network Traffic Information</h3>
+                    <p>Measured directly from the laptop's Wi-Fi adapter.</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Information</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Network Adapter</td>
+                        <td>{{ data.adapter }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Download Speed</td>
+                        <td>
+                            {% if data.download_speed == "Unavailable" %}
+                                Unavailable
+                            {% else %}
+                                {{ data.download_speed }} Mbps
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Upload Speed</td>
+                        <td>
+                            {% if data.upload_speed == "Unavailable" %}
+                                Unavailable
+                            {% else %}
+                                {{ data.upload_speed }} Mbps
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Data Source</td>
+                        <td>{{ data.source }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Monitoring Status</td>
+                        <td>{{ data.status }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="padding: 20px;">
+                <p style="color: #777; font-size: 13px;">
+                    Note: Speed values represent the average network
+                    traffic measured during a short sampling interval.
+                    They do not represent the maximum internet speed.
+                </p>
+
+                <a href="/bandwidth" class="search-button">
+                    Refresh Monitoring
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

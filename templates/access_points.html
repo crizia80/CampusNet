@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNet | Access Point Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i data-lucide="network"></i>
+            <span>CampusNet</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="/users" class="nav-link">
+                <i data-lucide="users"></i>
+                User Management
+            </a>
+
+            <a href="/access-points" class="nav-link active">
+                <i data-lucide="router"></i>
+                Access Points
+            </a>
+
+            <a href="/#bandwidth" class="nav-link">
+                <i data-lucide="activity"></i>
+                Bandwidth Monitoring
+            </a>
+
+            <a href="/#network" class="nav-link">
+                <i data-lucide="wifi"></i>
+                Network Monitoring
+            </a>
+
+            <a href="/#reports" class="nav-link">
+                <i data-lucide="file-text"></i>
+                Reports
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Access Point Management</h2>
+                <p>Monitor the status of the Windows Wi-Fi hotspot.</p>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Monitored Hotspots</p>
+                    <h2>{{ total_points }}</h2>
+                </div>
+                <div class="stat-icon blue">
+                    <i data-lucide="router"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Active Hotspots</p>
+                    <h2>{{ online_count }}</h2>
+                </div>
+                <div class="stat-icon green">
+                    <i data-lucide="wifi"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Unavailable Hotspots</p>
+                    <h2>{{ offline_count }}</h2>
+                </div>
+                <div class="stat-icon orange">
+                    <i data-lucide="wifi-off"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ACCESS POINT TABLE -->
+
+        <section class="table-container">
+
+            <div class="table-header">
+                <div>
+                    <h3>Access Point Information</h3>
+                    <p>Real-time information from the Windows network adapter.</p>
+                </div>
+            </div>
+
+            <form action="/access-points" method="GET" class="search-form">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search access point..."
+                        value="{{ search }}"
+                    >
+                </div>
+
+                <select name="status">
+
+                    <option value="All"
+                        {% if status_filter == "All" %}selected{% endif %}>
+                        All Status
+                    </option>
+
+                    <option value="Active"
+                        {% if status_filter == "Active" %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="Unavailable"
+                        {% if status_filter == "Unavailable" %}selected{% endif %}>
+                        Unavailable
+                    </option>
+
+                </select>
+
+                <button type="submit" class="search-button">
+                    Search
+                </button>
+
+                <a href="/access-points" class="reset-button">Reset</a>
+
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Access Point Name</th>
+                        <th>Network Interface</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for point in points %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ point.name }}</strong>
+                        </td>
+
+                        <td>{{ point.interface }}</td>
+
+                        <td>{{ point.ip_address }}</td>
+
+                        <td>
+                            {% if point.status == "Active" %}
+
+                                <span class="status-badge online">
+                                    <span class="status-dot"></span>
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="offline-status">
+                                    <span class="offline-dot"></span>
+                                    Unavailable
+                                </span>
+
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            No access points found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+   
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
